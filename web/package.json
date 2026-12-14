@@ -3,10 +3,10 @@
   "version": "2.2.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "build:static": "NEXT_EXPORT=1 next build",
-    "start": "next start",
+    "dev": "node init && next dev",
+    "build": "node init && next build",
+    "build:static": "node init && NEXT_EXPORT=1 next build",
+    "start": "node init && next start",
     "lint": "biome lint",
     "format": "biome format --write",
     "check": "biome check",
@@ -19,6 +19,7 @@
     "test:upload": "node --test scripts/upload.test.mjs",
     "test:traffic-stream": "node --test scripts/traffic-stream.test.mjs",
     "test:i18n": "node scripts/check-i18n.mjs && node --test scripts/i18n.test.mjs",
+    "test:theme-colors": "node --test scripts/theme-colors.test.mjs",
     "test:bash": "node --test src/lib/bash-exit-status.test.mjs",
     "test:sse": "node --test scripts/sse.test.mjs",
     "test:auth": "node --test scripts/auth.test.mjs",
@@ -38,7 +39,9 @@
     "test:query": "node --import ./scripts/register-alias.mjs --test src/lib/query/query.test.mjs"
   },
   "lint-staged": {
-    "*.{js,ts,jsx,tsx}": ["biome check --write --no-errors-on-unmatched"]
+    "*.{js,ts,jsx,tsx}": [
+      "biome check --write --no-errors-on-unmatched"
+    ]
   },
   "dependencies": {
     "@antv/g6": "^5.1.1",

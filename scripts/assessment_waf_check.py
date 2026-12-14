@@ -12,6 +12,8 @@ import re
 import sys
 
 
+import utils.transport
+import utils.session
 VERDICTS = ("corroborated", "candidate", "outside", "unmatched", "unresolved")
 ACTIONS = {label.lower(): label for label in
            ("Allow", "Block", "Challenge", "Count", "CAPTCHA", "Log", "Monitor", "Deny", "Skip", "Unknown")}
